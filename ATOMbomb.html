@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ATOM Trade Planner</title>
+<style>
+body{
+font-family:Arial;
+background:#111;
+color:#eee;
+margin:30px;
+}
+
+h1{color:#6cf}
+
+table{
+border-collapse:collapse;
+width:100%;
+margin-bottom:20px;
+}
+
+th,td{
+border:1px solid #444;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#222;
+}
+
+tr:nth-child(even){
+background:#1a1a1a;
+}
+
+input{
+background:#222;
+color:white;
+border:1px solid #555;
+padding:5px;
+}
+
+button{
+padding:8px;
+background:#3a8cff;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.noteBox{
+width:100%;
+height:120px;
+background:#222;
+color:white;
+border:1px solid #555;
+padding:10px;
+}
+
+.section{
+border:1px solid #444;
+padding:20px;
+margin-bottom:25px;
+border-radius:10px;
+background:#181818;
+}
+
+.result{
+font-size:18px;
+color:#6cf;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ATOM Aggressive Trade Planner</h1>
+
+<div class="section">
+
+<h2>Trade Scenarios</h2>
+
+<table>
+<tr>
+<th>Scenario</th>
+<th>Entry</th>
+<th>Stop</th>
+<th>Target 1</th>
+<th>Target 2</th>
+<th>Return Potential</th>
+<th>Probability</th>
+</tr>
+
+<tr>
+<td>Breakout Momentum</td>
+<td>$5.05 - $5.20</td>
+<td>$4.65</td>
+<td>$6.30</td>
+<td>$7.20</td>
+<td>25% - 40%</td>
+<td>Medium</td>
+</tr>
+
+<tr>
+<td>Early Entry</td>
+<td>$4.40 - $4.60</td>
+<td>$4.10</td>
+<td>$5.50</td>
+<td>$6.30</td>
+<td>20% - 35%</td>
+<td>Medium-Low</td>
+</tr>
+
+<tr>
+<td>Support Bounce</td>
+<td>$4.10 - $4.25</td>
+<td>$3.85</td>
+<td>$5.00</td>
+<td>$5.80</td>
+<td>18% - 30%</td>
+<td>Medium</td>
+</tr>
+
+<tr>
+<td>Breakdown Short</td>
+<td>Below $3.95</td>
+<td>$4.25</td>
+<td>$3.40</td>
+<td>$3.00</td>
+<td>15% - 25%</td>
+<td>Low-Medium</td>
+</tr>
+
+<tr>
+<td>Options Lotto</td>
+<td>$6-$7 Calls</td>
+<td>Premium Only</td>
+<td>3x</td>
+<td>8x+</td>
+<td>200% - 900%</td>
+<td>Low</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="section">
+
+<h2>Expected Return Calculator</h2>
+
+Entry Price  
+<input id="entry" value="4.56">
+
+Exit Price  
+<input id="exit" value="6.30">
+
+Position Size ($)  
+<input id="size" value="1000">
+
+<button onclick="calc()">Calculate</button>
+
+<p class="result" id="output"></p>
+
+</div>
+
+<div class="section">
+
+<h2>Options Lotto Calculator</h2>
+
+Premium Paid  
+<input id="premium" value="0.20">
+
+Contracts  
+<input id="contracts" value="5">
+
+Value After Pump  
+<input id="value" value="1.50">
+
+<button onclick="lotto()">Calculate</button>
+
+<p class="result" id="lottoResult"></p>
+
+</div>
+
+<div class="section">
+
+<h2>Combo Strategy Planner</h2>
+
+<table>
+<tr>
+<th>Strategy</th>
+<th>Allocation</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>Core Shares</td>
+<td>70%</td>
+<td>Buy stock early or on breakout</td>
+</tr>
+
+<tr>
+<td>Momentum Add</td>
+<td>20%</td>
+<td>Add on confirmed breakout</td>
+</tr>
+
+<tr>
+<td>Lotto Options</td>
+<td>10%</td>
+<td>Cheap OTM calls for squeeze</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="section">
+
+<h2>Key Price Levels</h2>
+
+<table>
+<tr><th>Level</th><th>Importance</th></tr>
+
+<tr><td>$4.10</td><td>Strong Support</td></tr>
+<tr><td>$4.60</td><td>Pivot Zone</td></tr>
+<tr><td>$5.10</td><td>Breakout Trigger</td></tr>
+<tr><td>$6.30</td><td>Prior High</td></tr>
+<tr><td>$7.00+</td><td>Pennant Target</td></tr>
+
+</table>
+
+</div>
+
+<div class="section">
+
+<h2>Trade Journal / Notes</h2>
+
+<textarea class="noteBox" placeholder="Write notes, catalysts, volume signals, news, option flow..."></textarea>
+
+</div>
+
+<script>
+
+function calc(){
+
+let entry=parseFloat(document.getElementById("entry").value)
+let exit=parseFloat(document.getElementById("exit").value)
+let size=parseFloat(document.getElementById("size").value)
+
+let shares=size/entry
+let profit=(exit-entry)*shares
+let percent=((exit-entry)/entry)*100
+
+document.getElementById("output").innerHTML=
+"Shares: "+shares.toFixed(2)+"<br>"+
+"Profit: $"+profit.toFixed(2)+"<br>"+
+"Return: "+percent.toFixed(2)+"%"
+}
+
+function lotto(){
+
+let premium=parseFloat(document.getElementById("premium").value)
+let contracts=parseFloat(document.getElementById("contracts").value)
+let value=parseFloat(document.getElementById("value").value)
+
+let cost=premium*100*contracts
+let newValue=value*100*contracts
+let profit=newValue-cost
+
+document.getElementById("lottoResult").innerHTML=
+"Cost: $"+cost+"<br>"+
+"Value After Move: $"+newValue+"<br>"+
+"Profit: $"+profit
+}
+
+</script>
+
+</body>
+</html>
